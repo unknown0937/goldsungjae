@@ -255,7 +255,6 @@ const DATA = {
   // 네이버 검색 결과: 검색어에 이 단어가 들어 있으면 결과가 떠요
   searchResults: [
     { k: "청운|한서", title: "한서병원", text: "의료법인 청운의료재단이 운영하는 종합병원이에요. 응급실 24시간 운영, 서울 은장구 은장로 112 (은장역에서 900m)." },
-    { k: "은장역|싸움|패싸움|다툼", title: "[속보] 은장역 인근 고교생 다툼, 1명 다리 부상", text: "1일 밤 11시쯤 은장역 뒤 골목에서 고교생 여러 명이 다투다 1명이 다리를 다쳤다. 부상 학생은 구급차를 부르지 않고 택시를 타고 인근 병원으로 이동한 것으로 알려졌다." },
     { k: "응급실|응급", title: "은장구 응급실 안내", text: "한서병원 응급실 (은장역에서 900m, 24시간) · 성진대학교병원 응급센터 (은장역에서 4.2km, 24시간)" },
     { k: "정형외과|바른손", title: "바른손정형외과", text: "진료 시간 09:00~21:00 · 서울 은장구 은장역로 30 (은장역에서 250m)" },
     { k: "대학병원|성진", title: "성진대학교병원", text: "권역응급의료센터 24시간 · 서울 은장구 대학로 200 (은장역에서 4.2km)" },
@@ -265,15 +264,32 @@ const DATA = {
 
   // X(트위터): 검색어에 이 단어가 들어 있으면 아래 글들이 떠요
   x: {
-    k: "은장역|싸움|강학|폭군|금성제|영빈",
     trends: ["은장역 싸움", "강학 폭군", "기말고사", "첫눈"],
-    tweets: [
+    // 검색어에 k의 단어가 들어 있으면 그 묶음의 글이 떠요 (date가 없으면 오늘)
+    searches: [
+      { k: "은장역|싸움|강학|폭군|금성제|영빈", tweets: [
       { name: "은장역 지박령", id: "eunjang_ghost", time: "23:21", text: "야 은장역에서 싸움났는데;;;; 경찰 왜 안 와", like: 312, rt: 88 },
       { name: "도른자", id: "mmmm0601", time: "23:24", text: "강학 폭군이 개처바름ㅋㅋㅋ 근데 다친 것 같은데 걍 걸어나감 개씹상남자", like: 1204, rt: 402 },
       { name: "영빈고 안 다녀요", id: "not_ybhs", time: "23:26", text: "영빈 애들 여섯인가 일곱이었는데 한 명한테 다 털림 이게 말이 되냐고", like: 540, rt: 97 },
       { name: "막차인생", id: "lasttrain_kr", time: "23:30", text: "역 앞 택시 승강장에서 다리 절던 애 봤는데 기사님한테 여기서 제일 가까운 응급실 가 달라더라", like: 221, rt: 31 },
       { name: "ㅇㅇ", id: "dkdkdk_0", time: "23:33", text: "근데 그 사람 웃고 있던데 무서워 죽는 줄", like: 876, rt: 120 },
       { name: "냥냥펀치", id: "catpunch_", time: "23:44", text: "강학 폭군 여친 있다는 소문 진짜야?ㅋㅋㅋ 그 사람이 연애를 한다고?", like: 1530, rt: 210 }
+      ]},
+      { k: "기말|시험|공부", tweets: [
+        { name: "출석만 하는 사람", id: "go_home_plz", time: "21:12", text: "아 시발 기말 6일 남았다 ㅈ됐다~", like: 2310, rt: 640 },
+        { name: "수학포기자", id: "math_bye", time: "21:40", text: "오늘 한강 물 온도 몇 도지", like: 3021, rt: 890 },
+        { name: "누워있는 고2", id: "lying_18", time: "22:05", text: "기말 범위 보자마자 그대로 누웠다 내일의 내가 하겠지", like: 1104, rt: 210 },
+        { name: "은장고 3반", id: "ej_3ban", time: "22:31", text: "은장고 이번 기말 수학도 킬러 나오면 학교 터트린다 진짜로", like: 412, rt: 55 },
+        { name: "유튜브 중독", id: "yt_only", time: "23:02", text: "공부하려고 책상에 앉았는데 정신 차려 보니까 유튜브 2시간 봤다ㅋㅋㅋㅋ", like: 1877, rt: 302 },
+        { name: "크리스마스만 기다림", id: "wait_xmas", time: "23:20", text: "기말 끝나면 바로 크리스마스다 그것만 보고 버틴다", like: 956, rt: 140 }
+      ]},
+      { k: "첫눈|눈 온|눈온", tweets: [
+        { name: "새벽감성", id: "dawn_mood", date: "2026-11-28", time: "23:52", text: "첫눈 온다!!! 다들 창문 열어 봐", like: 4120, rt: 1302 },
+        { name: "사랑꾼 지망생", id: "love_wannabe", date: "2026-11-28", time: "23:56", text: "좀 전에 첫눈 왔는데 이 트윗 본 사람 다 사랑 이루어져라~", like: 12804, rt: 8410 },
+        { name: "모쏠 18년차", id: "solo_18y", date: "2026-11-28", time: "23:58", text: "첫눈 오는 날 연락 오는 사람이 진짜래 근데 나는 아무한테도 연락 안 옴ㅋㅋㅋㅋ", like: 6230, rt: 1980 },
+        { name: "은장고 3반", id: "ej_3ban", date: "2026-11-29", time: "00:04", text: "은장고 운동장 지금 완전 하얗다 미쳤다", like: 380, rt: 41 },
+        { name: "새벽감성", id: "dawn_mood", date: "2026-11-29", time: "00:10", text: "첫눈 보자마자 생각난 사람 있으면 그게 답이다", like: 9050, rt: 3320 }
+      ]}
     ]
   },
 
@@ -1776,7 +1792,7 @@ function selectPlace(i) { const v = S.view; v.hsel = null; v.sel = i; v.pop = fa
 /* ---------- naver ---------- */
 function naverMain() {
   const w = W(); const sh = [['메일', '#03c75a', 'M'], ['카페', '#27b960', 'C'], ['블로그', '#20c997', 'B'], ['쇼핑', '#4c6ef5', 'S'], ['뉴스', '#5c7cfa', 'N'], ['증권', '#f03e3e', '₩'], ['부동산', '#fab005', 'H'], ['웹툰', '#00c473', 'W']];
-  return `<div class="view nv"><div class="hd">${hdBack()}<div class="ttl"></div></div><div class="body"><div class="nsr" data-act="nsearch"><b>N</b>검색어를 입력해 주세요${IC.search}</div><div class="short">${sh.map(([t, c, l]) => `<span><i style="background:${c}">${l}</i>${t}</span>`).join('')}</div><div class="ncard">${wxSvg()}<div class="mid"><b>${w.temp}°</b><span>${esc(DATA.weather.place)} · ${esc(w.text)} · 최고 ${w.hi}° 최저 ${w.lo}°</span></div></div><div class="nnews"><h4>오늘의 소식</h4>${(S.trig ? ['[속보] 은장역 인근 고교생 다툼… 1명 다리 부상'] : []).concat(DATA.news).map(n => `<p>${esc(T(n))}</p>`).join('')}</div></div></div>`;
+  return `<div class="view nv"><div class="hd">${hdBack()}<div class="ttl"></div></div><div class="body"><div class="nsr" data-act="nsearch"><b>N</b>검색어를 입력해 주세요${IC.search}</div><div class="short">${sh.map(([t, c, l]) => `<span><i style="background:${c}">${l}</i>${t}</span>`).join('')}</div><div class="ncard">${wxSvg()}<div class="mid"><b>${w.temp}°</b><span>${esc(DATA.weather.place)} · ${esc(w.text)} · 최고 ${w.hi}° 최저 ${w.lo}°</span></div></div><div class="nnews"><h4>오늘의 소식</h4>${DATA.news.map(n => `<p>${esc(T(n))}</p>`).join('')}</div></div></div>`;
 }
 function srDate(j) { const d = new Date(TODAY); d.setDate(d.getDate() - Math.floor(j / 3)); return `${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}.`; }
 function naverSearch() {
@@ -1810,9 +1826,10 @@ function safariStart() {
 }
 function xView() {
   const X = DATA.x, v = S.view, q = v.xq;
-  const hit = q && new RegExp(X.k).test(q);
+  const grp = q && X.searches.find(g => new RegExp(g.k).test(q)); const hit = !!grp;
+  const when = t => t.date && t.date !== DATA.today ? `${parseD(t.date).getMonth() + 1}월 ${parseD(t.date).getDate()}일` : ampm(t.time);
   const body = !q ? `<h4 class="xh">지금 뜨는 이야기</h4>${X.trends.map((t, i) => `<div class="xtr" data-act="xtrend" data-q="${esc(t)}"><small>${i + 1} · 대한민국에서 트렌드 중</small><b>${esc(t)}</b><small>게시물 ${[3812, 1290, 988, 640][i] || 300}개</small></div>`).join('')}`
-    : hit ? X.tweets.slice().reverse().map(t => `<div class="tw"><div class="twav" style="background:${colorOf(t.id)}">${esc(t.name[0])}</div><div class="mid"><div class="twh"><b>${esc(t.name)}</b><span>@${esc(t.id)} · ${ampm(t.time)}</span></div><p>${esc(T(t.text))}</p><div class="twf"><span>♡ ${t.like}</span><span>⟲ ${t.rt}</span></div></div></div>`).join('')
+    : hit ? grp.tweets.slice().reverse().map(t => `<div class="tw"><div class="twav" style="background:${colorOf(t.id)}">${esc(t.name[0])}</div><div class="mid"><div class="twh"><b>${esc(t.name)}</b><span>@${esc(t.id)} · ${when(t)}</span></div><p>${esc(T(t.text))}</p><div class="twf"><span>♡ ${t.like}</span><span>⟲ ${t.rt}</span></div></div></div>`).join('')
     : `<div class="empty">"${esc(q)}"에 대한 결과가 없어요</div>`;
   return `<div class="view xv"><div class="xtop"><button class="xbk" data-act="back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="xsr"><input id="xq" placeholder="검색" value="${esc(q || '')}" autocomplete="off" enterkeyhint="search"><button data-act="xrun">${IC.search}</button></div></div>${q ? `<div class="xtabs"><span class="on">최신</span><span>인기</span><span>사용자</span><span>미디어</span></div>` : ''}<div class="body">${body}</div></div>`;
 }
