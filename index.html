@@ -342,11 +342,12 @@ const DATA = {
     // 잠금을 푼 뒤 이 시간(초)이 지나면 수민이 연락이 와요. 그 전까지는 성제랑 자유롭게 대화
     triggerAfterMessages: 0, triggerAfterSeconds: 180,
     sumin: ["은장역에서 싸움 났다던데?", "근데 금성제 미친새끼가 혼자서 다 이겼나봐", "개무서워ㅠㅠ"],
-    classAfter: [["최다은", "야 은장역 난리 났대"], ["정우진", "금성제 다리 다쳤다던데"], ["권도현", "걔가 다친 거 처음 들어 봐"], ["최다은", "쉿 이 얘기 하지 마"]],
+    classAfter: [["최다은", "야 은장역 난리 났대"]],
+    // 그 뒤 반톡 입력칸에 자동으로 채워지는 말, 보내면 오는 대답 (그다음엔 입력 불가)
+    classAsk: "뭔일인데?",
+    classReplies: [["정우진", "몰라 금성제 미친새끼가 또 애들 잡으러 다니나보지 뭐"], ["최다은", "근데 내가 듣기로는 금성제 다쳤다는데"], ["권도현", "그래도 걔가 이겼다매 진짜 얼마나 쎈거야;;"]],
     // 진행이 없으면 시간(초) 뒤에 오는 힌트
-    hints: [
-      { after: 110, from: "class", sender: "정우진", text: "금성제 돈 많잖아 대학병원 갔겠지" }
-    ],
+    hints: [],
     // 잠금 해제 후 이 시간(초) 동안 성제한테 답장을 안 하면 오는 말 (한 번만)
     noReplySeconds: 30,
     noReply: ["자나보네", "잘자라"],
@@ -1506,6 +1507,7 @@ function kakaoProfile() {
 function kakaoRoom() {
   const c = convs[S.view.room]; const v = S.view;
   const bottom = (S.goHosp && c.id === 'sj' && !S.busy) ? `<div class="choices"><button data-act="go">${esc(DATA.story.goButton)}</button></div>` : (S.choiceRes && c.id === 'sj') ? `<div class="choices">${SC.choices.map((t, i) => `<button data-act="choose" data-i="${i}">${esc(T(t))}</button>`).join('')}</div>`
+    : (c.id === 'class' && S.classAsk === 'ready') ? `<div class="kin"><button class="plus">${IC.plus}</button><input readonly value="${esc(ST.classAsk)}"><button class="send on" data-act="classsend">전송</button></div>`
     : c.id !== 'sj' ? `<div class="kin kin-off"><input disabled placeholder="메시지 입력"></div>` : `<div class="kin"><button class="plus ${v.plus ? 'open' : ''} ${S.blink && c.id === 'sj' && !S.locShared ? 'blink' : ''}" data-act="kplus">${IC.plus}</button><input id="kIn" autocomplete="off" placeholder="메시지 입력"><button class="send" data-act="ksend">전송</button></div>${v.plus ? `<div class="kplus"><button data-act="kalbum"><i style="background:#7fc2ff">${'<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 5h16v14H4z" opacity=".5"/><path d="M4 17l5-6 4 4 3-3 4 5z"/></svg>'}</i>앨범</button><button data-act="kcam"><i style="background:#8a8ef5">${IC.camW}</i>카메라</button><button data-act="kloc" class="${S.blink && c.id === 'sj' && !S.locShared ? 'hl' : ''}"><i style="background:#3ccf8e">${'<svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#fff"/><circle cx="12" cy="10" r="2.5" fill="#3ccf8e"/></svg>'}</i>위치</button></div>` : ''}`;
   return `<div class="view kv room"><div class="hd">${hdBack()}<div class="ttl">${esc(c.name)}${c.group ? `<small>${c.members}</small>` : ''}</div><div class="rt"><button>${IC.search}</button><button>${IC.menu}</button></div></div><div class="chat" id="chat">${kakaoMsgs(c)}</div>${bottom}</div>`;
 }
@@ -1920,6 +1922,7 @@ async function trigger() {
   await sleep(1500);
   await seq('sumin', ST.sumin, [700, 1200]);
   for (const [who, t] of ST.classAfter) { await sleep(rnd(900, 1600)); deliver('class', { from: who, raw: t }); }
+  if (ST.classAsk) { S.classAsk = 'ready'; if (S.app === 'kakao' && S.view.room === 'class') render(); }
   const t0 = Date.now();
   ST.hints.forEach(h => setTimeout(() => { if (S.done || S.goHosp === answerId()) return; if (h.from === 'class') deliver('class', { from: h.sender, raw: h.text }); else seq(h.from, [h.text], [600, 1000]); }, h.after * 1000));
 }
@@ -2056,6 +2059,7 @@ $('#ly-app').addEventListener('click', e => {
     case 'kcam': toast('카메라를 사용할 수 없어요'); break;
     case 'kloc': toast('지금은 위치를 보낼 수 없어요'); break;
     case 'go': goHospital(); break;
+    case 'classsend': (async () => { if (S.classAsk !== 'ready') return; S.classAsk = 'done'; render(); deliver('class', { me: true, raw: ST.classAsk }); for (const [who, t] of ST.classReplies) { await sleep(rnd(1300, 2200)); deliver('class', { from: who, raw: t }); } })(); break;
     case 'kimgview': { const o = document.createElement('div'); o.id = 'imgview'; o.innerHTML = `<img src="${IMG[a.dataset.img]}" alt="사진"><button aria-label="닫기">✕</button>`; o.onclick = () => o.remove(); scr.appendChild(o); break; }
     case 'hl': v.story = +a.dataset.i; render('open'); clearTimeout(S.storyT); S.storyT = setTimeout(() => { if (S.app === 'insta' && S.view.story != null) closeStory(); }, 6000); break;
     case 'storyx': closeStory(); break;
