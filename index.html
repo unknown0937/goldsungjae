@@ -398,6 +398,17 @@ const DATA = {
     { k: "사귀자|사귈래|사귀어 ?줘", before: ["이미 사귀는데 뭔소리야ㅋㅋ"] },
     { k: "내꺼|내 꺼|내거야|내 거야", before: ["맞아 너꺼야", "너도 내꺼"] },
     { k: "낭만", lines: ["ㅋㅋㅋㅋㅋㅋ", "나 따라하는거야?", "귀엽네"] },
+    { k: "나 ?아파|나 ?아프|감기|열 ?나|열이 나", lines: ["어디가 아픈데. 약은 먹었어?", "아프면 바로 말하라고 했지"] },
+    { k: "질투", before: ["누구한테 질투하는데ㅋㅋ 나 너밖에 없는데"] },
+    { k: "나 좋아\\?|나 좋아해\\?|얼마나 좋아", before: ["엄청 많이"] },
+    { k: "거짓말|뻥", before: ["내가 너한테 거짓말을 왜 해"] },
+    { k: "심심", before: ["나랑 놀자ㅋㅋ 카톡으로라도"] },
+    { k: "살쪘|살 쪘|다이어트", lines: ["어디가?", "지금 귀여운대"] },
+    { k: "머리 ?잘랐|염색", before: ["사진 보내 봐 빨리"] },
+    // joke: 다음에 이 말(장난이야 등)을 보내면 jokeReply
+    { k: "번호 ?물어|번호 ?따|고백 ?받|고백했", before: ["씨발 누가?"], joke: "장난|사실 아니|구라|농담", jokeReply: "개놀랐네" },
+    { k: "데이트|영화|놀러", before: ["어디 가고 싶은데"] },
+    { k: "기억나", before: ["다 기억하지. 내가 누군데"] },
     { k: "한서|청운", hosp: "hanseo" },
     { k: "바른손|정형외과", hosp: "ortho" },
     { k: "성진|대학병원", hosp: "univ" },
@@ -1917,6 +1928,8 @@ function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 async function onUserMsg(t) {
   S.userMsgs++;
   if (S.busy || S.done) return;
+  if (S.joke && new RegExp(S.joke.joke).test(t)) { const r = S.joke; S.joke = null; S.busy = true; await seq('sj', [r.jokeReply], [800, 1300], 500); S.busy = false; return; }
+  S.joke = null;
   if (new RegExp(ST.breakupKey).test(t) || (S.breakup && new RegExp(ST.breakupAgainKey).test(t))) {
     const lines = ST.breakup[Math.min(S.breakup || 0, ST.breakup.length - 1)]; S.breakup = (S.breakup || 0) + 1;
     S.busy = true; await sayLines(lines);
@@ -1951,6 +1964,7 @@ async function onUserMsg(t) {
     if (!S.trig && ST.triggerAfterMessages && S.userMsgs >= ST.triggerAfterMessages) trigger();
     return;
   }
+  if (rule && rule.joke) S.joke = rule;
   let r = DATA.chatFallback;
   if (rule && !rule.hosp) r = (S.trig && rule.after) ? rule.after : rule.before || DATA.chatFallback;
   S.busy = true;
