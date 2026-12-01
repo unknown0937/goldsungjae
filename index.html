@@ -184,6 +184,14 @@ const DATA = {
       "23:59 | 성제 | 첫눈 오면 연락하자며",
       "23:59 | 성제 | 내가 제일 먼저 했다ㅋㅋ"
     ]},
+    { id: "s_bj", name: "나백진", number: "010-7731-0526", unread: 0, msgs: [
+      "날짜 2026-12-01",
+      "23:41 | 나백진 | 혹시 금성제 어딨는지 아냐?",
+      "23:41 | 나백진 | 연락이 안되서",
+      "23:43 | 나 | 금성제가 누군데?",
+      "23:44 | 나백진 | 시치미 떼네",
+      "23:44 | 나백진 | 내가 모를 줄 아나ㅋㅋㅋ"
+    ]},
     { id: "s_cj", name: "CJ대한통운", number: "1588-1255", unread: 0, msgs: [
       "날짜 2026-11-29",
       "14:20 | CJ대한통운 | [Web발신]\n고객님의 상품(커플 키링)이 배송 완료되었습니다.\n(문 앞)"
@@ -1763,7 +1771,7 @@ function smsThread() {
     h += sBubble(c, m, first, last);
   });
   const un = Object.values(convs).filter(x => x.app === 'sms' && x.id !== c.id).reduce((a, x) => a + unreadOf(x), 0);
-  return `<div class="view sv"><div class="hd th"><button class="bk" data-act="back">${IC.back}${un ? `<span class="cnt" style="font-size:.7em;background:var(--blue)">${un}</span>` : ''}</button><div class="av">${/^\d/.test(c.name) ? '#' : esc(c.name[0])}</div><div class="nm">${esc(c.name)} ›</div><div class="rt"><button data-act="sdelthread">${IC.trash}</button></div></div><div class="chat" id="chat">${h}</div><div class="sin"><span class="cam">${IC.cam}</span><input id="sIn" autocomplete="off" placeholder="문자 메시지"><button class="up" data-act="ssend">${IC.up}</button></div></div>`;
+  return `<div class="view sv"><div class="hd th"><button class="bk" data-act="back">${IC.back}${un ? `<span class="cnt" style="font-size:.7em;background:var(--blue)">${un}</span>` : ''}</button><div class="av">${/^\d/.test(c.name) ? '#' : esc(c.name[0])}</div><div class="nm">${esc(c.name)} ›</div><div class="rt"><button data-act="sdelthread">${IC.trash}</button></div></div><div class="chat" id="chat">${h}</div><div class="sin"><span class="cam">${IC.cam}</span><input id="sIn" disabled placeholder="문자 메시지" style="opacity:.6"><button class="up">${IC.up}</button></div></div>`;
 }
 function openThread(id) { const c = convs[id]; S.view.thread = id; c.msgs.forEach(m => m.unread = false); render('in'); }
 function bindSmsInput() {
