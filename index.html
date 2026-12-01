@@ -356,7 +356,7 @@ const DATA = {
     suminClues: ["근데 걔 구급차 안 타고 택시 탔대", "택시 기사한테 여기서 제일 가까운 응급실 가 달라고 했대", "근데 너 왜 이렇게 금성제 얘기 물어봐?ㅋㅋㅋ 혹시"],
     suminAfter: ["ㄹㅇ 무섭다", "나도 몰라 우진이가 그렇다던데", "아 몰라 나 잘래"],
     // 다른 사람 이름을 이만큼(번째) 말하면 질투
-    otherNames: "백진|시은|도현|우진|수민|다은",
+    otherNames: "백진|시은|도현|우진|수민|다은|수호|범석|후민|준태|현탁|효만|전영빈",
     jealousAfter: 3,
     jealous: ["근데 내 앞에서 자꾸 딴 이름 말할꺼야?"],
     goButton: "지금 내가 거기로 갈게",
@@ -444,7 +444,7 @@ const DATA = {
     { k: "뽀뽀|키스|안아|손잡", before: ["그런 건 만나서 해야지ㅋㅋ", "내일 각오해라"] },
     { k: "밥|먹었|저녁|배고", before: ["응 먹었어. 너는 저녁 챙겨 먹었어?", "굶었으면 혼난다. 뭐라도 먹어"] },
     { k: "뭐해|뭐 해|머해|뭐하", before: ["너랑 지금 카톡 중인데"] },
-    { k: "안 ?자|안 ?잤|깨어|못 자", lines: ["아직도 안자?", "내 연락 기다렸지ㅋㅋ"] },
+    { k: "안 ?자|안 ?잤|깨어|못 자", lines: ["아직도 안자?", "내 연락 기다렸지ㅋㅋ"], joke: "^(응|ㅇㅇ|ㅇ|웅|엉|어|그래|맞아|당연|ㅇㅋ)|기다렸|기다림", jokeReply: "ㅋㅋㅋㅋㅋ 귀엽네" },
     { k: "잘게|졸려|자야|잘 자|굿밤", before: ["벌써 자게? 아쉽네ㅋㅋ", "내 꿈꿔라~"] },
     { k: "추워|춥", before: ["따뜻하게 하고 있어. 감기 걸리면 혼난다", "내가 있었으면 안아 줬을 텐데ㅋㅋ"] },
     { k: "학교|시험|기말|공부|숙제", before: ["나보고 힘내ㅋㅋ"] },
@@ -1957,6 +1957,7 @@ async function onUserMsg(t) {
     return;
   }
   if (rule && rule.lines && !(S.trig && rule.after)) {
+    if (rule.joke) S.joke = rule;
     S.busy = true; await seq('sj', rule.lines, [700, 1200], 500); S.busy = false;
     if (!S.trig && ST.triggerAfterMessages && S.userMsgs >= ST.triggerAfterMessages) trigger();
     return;
