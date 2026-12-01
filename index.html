@@ -310,7 +310,17 @@ const DATA = {
   // 인스타그램 (내 계정): 게시물은 없고 하이라이트 하나
   insta: {
     id: "secret_1201", bio: "", posts: 0, followers: 128, following: 141,
-    highlights: [ { title: "♥", img: "p_hand", date: "2026-11-14" } ]
+    highlights: [ { title: "♥", img: "p_hand", date: "2026-11-14" } ],
+    // 성제 계정: 나 팔로우하려고 만든 계정이라 팔로잉이 나 하나뿐
+    sj: { id: "rmatjdwp", posts: 0, followers: 1, following: 1 },
+    // 내 팔로워 목록 (성제 계정이 맨 위)
+    followerList: ["rmatjdwp", "sumin_lee03", "jihun._.park", "daeun_choi", "woojin.j_", "eunjang_2_3", "yuna.kim__", "hyun_s00"],
+    // 알림 (최근 것이 위)
+    activity: [
+      { who: "daeun_choi", text: "님이 회원님을 팔로우하기 시작했습니다.", date: "2026-11-02" },
+      { who: "jihun._.park", text: "님이 회원님을 팔로우하기 시작했습니다.", date: "2026-10-11" },
+      { who: "rmatjdwp", text: "님이 회원님을 팔로우하기 시작했습니다.", date: "2026-08-24" }
+    ]
   },
 
   kakaoProfile: { status: "어차피 너한테만 보이는건데ㅋㅋ", since: "2026-08-24" },
@@ -347,34 +357,53 @@ const DATA = {
   // 성제 자유 대화: 보낸 말에 단어가 들어 있으면 그 대답 중 하나가 나가요
   // before = 싸움 소식 전, after = 싸움 소식 뒤 (없으면 before를 써요)
   chat: [
+    // lines: 여러 말을 차례로 보내요
+    { k: "낭만", lines: ["ㅋㅋㅋㅋㅋㅋ", "나 따라하는거야?", "귀엽네"] },
     { k: "한서|청운", hosp: "hanseo" },
     { k: "바른손|정형외과", hosp: "ortho" },
     { k: "성진|대학병원", hosp: "univ" },
-    { k: "다쳤|다친|다리|부상|아파|아프|괜찮아\\?|괜찮냐", before: ["내가? 다친 건 다른 놈들이지ㅋㅋ", "안 다쳤어. 걱정하는 거 귀엽네"], after: ["안 다쳤다니까ㅋㅋ 왜 자꾸 물어", "누가 그래? 나 멀쩡해", "걱정하는 거 티 너무 난다ㅋㅋ 나 괜찮아"] },
-    { k: "병원|응급", before: ["병원은 갑자기 왜ㅋㅋ"], after: ["병원은 왜. 나 집이라니까", "병원 얘기는 왜 하는데ㅋㅋ"] },
-    { k: "카드|토스|결제|계좌|돈", before: ["내 카드 마음껏 긁어. 그러라고 준 거야"], after: ["카드? 아 그거 별거 아니야", "그거 신경 쓰지 마. 진짜로"] },
-    { k: "싸움|싸웠|은장역|영빈고|패싸움|폭군", before: ["누가 그래? 나 오늘 얌전히 있었는데ㅋㅋ"], after: ["그런 얘기 듣지 마. 나 아무 일 없어", "반톡에서 또 내 얘기 해? 걔네 나 엄청 좋아하네ㅋㅋ"] },
-    { k: "어디|집이야|밖이야", before: ["집이지ㅋㅋ 왜? 보러 오게?", "집이야. 이제 씻고 누우려고"], after: ["집이라니까ㅋㅋ 의심하냐?", "집이야 진짜로. 못 믿어?"] },
-    { k: "백진|연합", before: ["백진이 얘기는 하지 말자. 오늘은"] },
-    { k: "100일|백일|기념일", before: ["알아. 오늘 못 가서 진짜 미안", "내일 두 배로 갚을게. 기대해ㅋㅋ"] },
-    { k: "연락|답장|씹|왜 이제", before: ["미안. 오늘 일이 좀 있었어", "하루 종일 연락 못 한 건 진짜 미안"] },
-    { k: "화났|화나|서운|미워", before: ["화난 것도 귀엽네ㅋㅋ 근데 진짜 미안", "내일 다 갚을게. 봐주라"] },
-    { k: "전화|통화|목소리", before: ["지금은 좀 그래. 목 쉬었어ㅋㅋ 카톡 하자"] },
     // photo: 처음 한 번은 사진을 보내고 before/after 중 하나를 붙여요. 두 번째부터는 again
     { k: "사진|셀카|얼굴", photo: "p_selfie", before: ["내가 그렇게 보고 싶었냐?ㅋㅋㅋㅋ", "됐냐ㅋㅋ 이제 자"], after: ["봐 멀쩡하잖아ㅋㅋ", "됐지? 걱정 좀 그만해ㅋㅋ"], again: ["방금 보냈잖아ㅋㅋ 또 보고 싶어?", "그만 봐 닳는다ㅋㅋ"] },
-    { k: "보고 ?싶", before: ["알아ㅋㅋ 티 너무 나", "나도. 많이"] },
-    { k: "사랑|좋아해|좋아", before: ["그걸 이제 말하냐ㅋㅋ 나도", "알아. 나도 좋아해"] },
-    { k: "밥|먹었|저녁", before: ["응 먹었어. 너는 저녁 챙겨 먹었어?"] },
-    { k: "뭐해|뭐 해|머해", before: ["누워서 너 생각ㅋㅋ 너는?", "그냥 누워 있어. 너는?"] },
-    { k: "안 ?자|안 ?잤|깨어", before: ["안 자고 내 연락 기다렸지ㅋㅋ", "다행이다. 그냥 너 생각나서 보냈어"] },
-    { k: "잘게|졸려|자야|잘 자", before: ["벌써 자게? 아쉽네ㅋㅋ 이불 잘 덮고 자", "잘 자. 꿈에 나 나오면 연락해"] },
-    { k: "추워|춥", before: ["따뜻하게 하고 있어. 감기 걸리면 혼난다"] },
-    { k: "미친|씨발|시발|개새", before: ["오 말 험하게 하네ㅋㅋ 누구한테 배웠어"] },
-    { k: "바보|싫어", before: ["그 바보랑 사귀는 사람 누구더라ㅋㅋ", "싫다면서 답장은 엄청 빨리 하네ㅋㅋ"] },
-    { k: "ㅋㅋ|ㅎㅎ", before: ["왜 웃어ㅋㅋ", "웃는 거 귀엽네"] },
-    { k: "^(응|ㅇㅇ|웅|어)$", before: ["응ㅋㅋ"] }
+    { k: "다쳤|다친|다리|부상|아파|아프|괜찮아\\?|괜찮냐|피 ?나", before: ["내가? 다친 건 다른 놈들이지ㅋㅋ", "안 다쳤어. 걱정하는 거 귀엽네"], after: ["안 다쳤다니까ㅋㅋ 왜 자꾸 물어", "누가 그래? 나 멀쩡해", "걱정하는 거 티 너무 난다ㅋㅋ 나 괜찮아"] },
+    { k: "병원|응급|구급차", before: ["병원은 갑자기 왜ㅋㅋ"], after: ["병원은 왜. 나 집이라니까", "병원 얘기는 왜 하는데ㅋㅋ"] },
+    { k: "카드|토스|결제|계좌|돈", before: ["내 카드 마음껏 긁어. 그러라고 준 거야", "돈 얘기는 하지 마. 너한테 쓰는 거 하나도 안 아까워"], after: ["카드? 아 그거 별거 아니야", "그거 신경 쓰지 마. 진짜로"] },
+    { k: "싸움|싸웠|은장역|영빈고|패싸움|폭군|강학", before: ["누가 그래? 나 오늘 얌전히 있었는데ㅋㅋ", "싸움 얘기는 재미없어. 딴 얘기 하자"], after: ["그런 얘기 듣지 마. 나 아무 일 없어", "반톡에서 또 내 얘기 해? 걔네 나 엄청 좋아하네ㅋㅋ", "다 끝난 얘기야. 신경 쓰지 마"] },
+    { k: "헤어|그만 만나|끝내자|끝낼", before: ["뭔 소리야. 장난이어도 그 말은 하지 마", "싫은데ㅋㅋ 난 안 헤어져"] },
+    { k: "지훈|우진|남자|남사친|다른 애", before: ["걔랑은 왜 연락하는데", "이름 대 봐. 농담 아니고ㅋㅋ", "질투 나게 하려고 그러지? 성공했네"] },
+    { k: "수민", before: ["수민이? 걔는 우리 사이 모르지?ㅋㅋ", "친구한테도 아직 비밀이야. 미안"] },
+    { k: "비밀|들키|몰래|공개", before: ["들키면 뭐 어때. 근데 너 귀찮아지는 건 싫어", "조금만 더 비밀로 하자. 정리되면 내가 먼저 말할게"] },
+    { k: "어디|집이야|밖이야", before: ["집이지ㅋㅋ 왜? 보러 오게?", "집이야. 이제 씻고 누우려고"], after: ["집이라니까ㅋㅋ 의심하냐?", "집이야 진짜로. 못 믿어?"] },
+    { k: "내일|데리러|만나|보자|올래|와 ?줘", before: ["내일 학교 끝나고 데리러 갈게. 뒷문으로 나와", "지금은 좀 그래ㅋㅋ 내일 보자. 대신 오래 볼 거야"], after: ["내일 보자. 오늘은 그냥 자", "지금은 안 돼. 내일 꼭 갈게"] },
+    { k: "백진|연합", before: ["백진이 얘기는 하지 말자. 오늘은", "걔 얘기 나오면 재미없어져"] },
+    { k: "100일|백일|기념일", before: ["알아. 오늘 못 가서 진짜 미안", "내일 두 배로 갚을게. 기대해ㅋㅋ"] },
+    { k: "선물|케이크|꽃", before: ["선물은 내일 줄게. 기대해도 돼ㅋㅋ", "벌써 다 사 놨지. 내가 누군데"] },
+    { k: "연락|답장|씹|왜 이제", before: ["미안. 오늘 일이 좀 있었어", "하루 종일 연락 못 한 건 진짜 미안"] },
+    { k: "화났|화나|서운|미워|짜증", before: ["화난 것도 귀엽네ㅋㅋ 근데 진짜 미안", "짜증 나면 나한테 풀어. 다 받아 줄게", "내일 다 갚을게. 봐주라"] },
+    { k: "미안", before: ["네가 뭐가 미안해. 미안한 건 난데", "사과는 내가 해야지ㅋㅋ"] },
+    { k: "고마워|고맙", before: ["뭘 이런 걸로ㅋㅋ", "고마우면 내일 나 보러 와"] },
+    { k: "걱정", before: ["걱정하지 마. 나 원래 안 죽어ㅋㅋ", "걱정은 내가 할게. 넌 그냥 웃고 있어"] },
+    { k: "무서|겁나|불안", before: ["뭐가 무서운데. 내가 있잖아", "누가 겁줬어? 이름 대"] },
+    { k: "ㅠ|ㅜ|울어|울고|눈물|슬퍼", before: ["울어? 왜 울어. 누가 울렸어", "울지 마. 나 그런 거 진짜 약해"] },
+    { k: "전화|통화|목소리", before: ["지금은 좀 그래. 목 쉬었어ㅋㅋ 카톡 하자"] },
+    { k: "보고 ?싶", before: ["알아ㅋㅋ 티 너무 나", "나도. 지금 당장 보고 싶은데 참는 중", "그럼 내일 내가 제일 먼저 보러 갈게"] },
+    { k: "사랑|좋아해|좋아", before: ["그걸 이제 말하냐ㅋㅋ 나도", "알아. 나도 좋아해. 많이", "갑자기 그러면 반칙이지ㅋㅋ"] },
+    { k: "예뻐|이뻐|귀여|잘생|멋있", before: ["당연하지ㅋㅋ", "이제 알았냐ㅋㅋ", "너 지금 나 꼬시는 거지"] },
+    { k: "뽀뽀|키스|안아|손잡", before: ["그런 건 만나서 해야지ㅋㅋ", "내일 각오해라ㅋㅋ"] },
+    { k: "밥|먹었|저녁|배고", before: ["응 먹었어. 너는 저녁 챙겨 먹었어?", "굶었으면 혼난다. 뭐라도 먹어"] },
+    { k: "뭐해|뭐 해|머해|뭐하", before: ["누워서 너 생각ㅋㅋ 너는?", "그냥 누워 있어. 심심해 죽겠다", "너랑 카톡하지 뭐 해ㅋㅋ"] },
+    { k: "안 ?자|안 ?잤|깨어|못 자", before: ["안 자고 내 연락 기다렸지ㅋㅋ", "다행이다. 그냥 너 생각나서 보냈어"] },
+    { k: "잘게|졸려|자야|잘 자|굿밤", before: ["벌써 자게? 아쉽네ㅋㅋ 이불 잘 덮고 자", "잘 자. 꿈에 나 나오면 연락해"] },
+    { k: "추워|춥", before: ["따뜻하게 하고 있어. 감기 걸리면 혼난다", "내가 있었으면 안아 줬을 텐데ㅋㅋ"] },
+    { k: "학교|시험|기말|공부|숙제", before: ["기말 공부는 하고 있냐ㅋㅋ", "시험 끝나면 놀러 가자. 너 가고 싶은 데로"] },
+    { k: "담배|술", before: ["안 해. 너 싫어하잖아", "끊었어. 너 때문에ㅋㅋ"] },
+    { k: "미친|씨발|시발|개새|병신", before: ["오 말 험하게 하네ㅋㅋ 누구한테 배웠어", "그런 말은 나한테만 해ㅋㅋ"] },
+    { k: "바보|싫어|멍청", before: ["그 바보랑 사귀는 사람 누구더라ㅋㅋ", "싫다면서 답장은 엄청 빨리 하네ㅋㅋ"] },
+    { k: "안녕|하이|ㅎㅇ|여보세요", before: ["ㅎㅇ 뭐 하다 이제 왔냐", "왔네ㅋㅋ"] },
+    { k: "ㅋㅋ|ㅎㅎ", before: ["왜 웃어ㅋㅋ", "웃는 거 귀엽네", "뭐가 그렇게 웃긴데ㅋㅋ"] },
+    { k: "^(응|ㅇㅇ|웅|어|그래|알겠어|ㅇㅋ)$", before: ["응ㅋㅋ", "대답 성의 봐라ㅋㅋ"] },
+    { k: "\\?$", before: ["글쎄ㅋㅋ 궁금하면 내일 직접 물어봐", "그건 비밀ㅋㅋ"] }
   ],
-  chatFallback: ["응 듣고 있어", "ㅋㅋㅋ 그게 뭔데", "너 지금 귀엽게 구는 거지", "계속 말해 봐ㅋㅋ"]
+  chatFallback: ["응 듣고 있어", "ㅋㅋㅋ 그게 뭔데", "너 지금 귀엽게 구는 거지", "계속 말해 봐ㅋㅋ", "뭔 말인지 모르겠는데 귀엽네ㅋㅋ", "그래서 결론이 뭔데ㅋㅋ"]
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -930,6 +959,22 @@ button{font-family:inherit;color:inherit}
 .dock .badge{top:.35em}
 
 .kimg{display:block;width:11em;max-width:100%;border-radius:.9em;border:1px solid rgba(0,0,0,.06)}
+
+.igheart{position:relative;width:1.4em;height:1.4em;padding:0}
+.igheart svg{width:100%;height:100%}
+.igheart i{position:absolute;top:0;right:-.1em;width:.5em;height:.5em;border-radius:50%;background:#ff3040}
+.igrow{display:flex;align-items:center;gap:.7em;padding:.55em var(--pad);cursor:default}
+.igrow[data-act]{cursor:pointer}
+.igrow .mid{flex:1;min-width:0}
+.igrow .mid b{font-size:.88em}
+.igrow .mid>span{display:block;font-size:.78em;color:#737373}
+.igrow .mid p{margin:0;font-size:.85em;line-height:1.4;overflow-wrap:anywhere}
+.igrow .mid p span{color:#737373}
+.igav.xs{width:2.6em;height:2.6em}
+.igbtn{font-style:normal;font-size:.75em;font-weight:600;padding:.4em .9em;border-radius:.6em;background:#0095f6;color:#fff;flex:none}
+.igbtn.gray{background:#efefef;color:#111}
+.igtabs2{flex:none;display:flex;border-bottom:1px solid #dbdbdb}
+.igtabs2 span{flex:1;text-align:center;font-size:.85em;font-weight:600;padding:.6em;box-shadow:inset 0 -1px 0 #111}
 </style>
 </head>
 <body>
@@ -1306,7 +1351,7 @@ function render(anim) {
     case 'gallery': html = v.idx != null ? viewer() : galleryGrid(); if (v.idx != null) dark = false; break;
     case 'toss': html = tossApp(); break;
     case 'map': html = mapApp(); break;
-    case 'insta': html = v.story != null ? instaStory() : instaProfile(); if (v.story != null) dark = false; break;
+    case 'insta': html = v.story != null ? instaStory() : v.ig === 'act' ? igActivity() : v.ig === 'followers' ? igList('팔로워', DATA.insta.followerList) : v.ig === 'sj' ? igSj() : v.ig === 'sjfollow' ? igList('팔로잉', [DATA.insta.id], DATA.insta.sj.id) : instaProfile(); if (v.story != null) dark = false; break;
     case 'safari': html = v.site === 'naver' ? (v.result != null ? naverResult() : v.search ? naverSearch() : naverMain()) : v.site === 'x' ? xView() : safariStart(); break;
     case 'cal': html = calApp(); break;
   }
@@ -1331,6 +1376,7 @@ function back() {
   if (S.app === 'gallery' && v.idx != null) { v.idx = null; render('back'); return; }
   if (S.app === 'memo' && v.memo != null) { v.memo = null; render('back'); return; }
   if (S.app === 'insta' && v.story != null) { closeStory(); return; }
+  if (S.app === 'insta' && v.ig) { v.ig = v.ig === 'sjfollow' ? 'sj' : v.ig === 'sj' ? (v.igPrev || null) : null; render('back'); return; }
   if (S.app === 'safari' && v.site === 'naver' && v.result != null) { v.result = null; render('back'); return; }
   if (S.app === 'safari' && v.site === 'naver' && v.search) { v.search = false; render('back'); return; }
   if (S.app === 'safari' && v.site === 'x' && v.xq) { v.xq = null; render('back'); return; }
@@ -1724,7 +1770,18 @@ function naverSearch() {
 function closeStory() { clearTimeout(S.storyT); S.view.story = null; render('back'); }
 function instaProfile() {
   const I = DATA.insta;
-  return `<div class="view igv"><div class="hd">${hdBack()}<div class="ttl" style="text-align:left">${esc(T(I.id))} ⌄</div><div class="rt"><button style="color:#111;font-size:1.3em">＋</button><button style="color:#111">${IC.menu}</button></div></div><div class="body"><div class="igtop"><div class="igav" style="background-image:url(${IMG.pf_default})"></div><div class="igst"><span><b>${I.posts}</b>게시물</span><span><b>${I.followers}</b>팔로워</span><span><b>${I.following}</b>팔로잉</span></div></div><div class="ignm">${esc(S.name)}</div>${I.bio ? `<div class="igbio">${esc(T(I.bio))}</div>` : ''}<div class="igbt"><span>프로필 편집</span><span>프로필 공유</span></div><div class="ighl">${I.highlights.map((h, i) => `<button data-act="hl" data-i="${i}"><i style="background-image:url(${IMG[h.img]})"></i><span>${esc(h.title)}</span></button>`).join('')}<button class="new"><i>＋</i><span>신규</span></button></div><div class="igtabs"><span class="on">▦</span><span>▶</span><span>☺</span></div><div class="igempty"><div class="igcam">${IC.camW.replace('#fff', '#111')}</div><b>사진 공유</b><p>사진을 공유하면 프로필에 표시돼요.</p></div></div></div>`;
+  return `<div class="view igv"><div class="hd">${hdBack()}<div class="ttl" style="text-align:left">${esc(T(I.id))} ⌄</div><div class="rt"><button style="color:#111" class="igheart" data-act="igact">${HEART_O}<i></i></button><button style="color:#111">${IC.menu}</button></div></div><div class="body"><div class="igtop"><div class="igav" style="background-image:url(${IMG.pf_default})"></div><div class="igst"><span><b>${I.posts}</b>게시물</span><span data-act="igfol" style="cursor:pointer"><b>${I.followers}</b>팔로워</span><span><b>${I.following}</b>팔로잉</span></div></div><div class="ignm">${esc(S.name)}</div>${I.bio ? `<div class="igbio">${esc(T(I.bio))}</div>` : ''}<div class="igbt"><span>프로필 편집</span><span>프로필 공유</span></div><div class="ighl">${I.highlights.map((h, i) => `<button data-act="hl" data-i="${i}"><i style="background-image:url(${IMG[h.img]})"></i><span>${esc(h.title)}</span></button>`).join('')}<button class="new"><i>＋</i><span>신규</span></button></div><div class="igtabs"><span class="on">▦</span><span>▶</span><span>☺</span></div><div class="igempty"><div class="igcam">${IC.camW.replace('#fff', '#111')}</div><b>사진 공유</b><p>사진을 공유하면 프로필에 표시돼요.</p></div></div></div>`;
+}
+function igRow(id, right = '') { const isSj = id === DATA.insta.sj.id; return `<div class="igrow" ${isSj ? 'data-act="igsj"' : ''}><div class="igav xs" style="background-image:url(${IMG.pf_default})"></div><div class="mid"><b>${esc(id === DATA.insta.id ? T(id) : id)}</b>${id === DATA.insta.id ? `<span>${esc(S.name)}</span>` : ''}</div>${right}</div>`; }
+function igActivity() {
+  return `<div class="view igv"><div class="hd">${hdBack()}<div class="ttl" style="text-align:left">알림</div></div><div class="body">${DATA.insta.activity.map(a => { const d = parseD(a.date); return `<div class="igrow" ${a.who === DATA.insta.sj.id ? 'data-act="igsj"' : ''}><div class="igav xs" style="background-image:url(${IMG.pf_default})"></div><div class="mid"><p><b>${esc(a.who)}</b>${esc(a.text)} <span>${d.getMonth() + 1}월 ${d.getDate()}일</span></p></div><em class="igbtn gray">팔로잉</em></div>`; }).join('')}</div></div>`;
+}
+function igList(title, ids, owner) {
+  return `<div class="view igv"><div class="hd">${hdBack()}<div class="ttl">${esc(owner || T(DATA.insta.id))}</div></div><div class="igtabs2"><span class="on">${title} ${ids.length === 1 ? 1 : DATA.insta.followers}</span></div><div class="body">${ids.map(id => igRow(id, id === DATA.insta.id ? '' : `<em class="igbtn gray">${id === DATA.insta.sj.id ? '팔로잉' : '맞팔로우'}</em>`)).join('')}</div></div>`;
+}
+function igSj() {
+  const J = DATA.insta.sj;
+  return `<div class="view igv"><div class="hd">${hdBack()}<div class="ttl" style="text-align:left">${esc(J.id)}</div><div class="rt"><button style="color:#111">${IC.menu}</button></div></div><div class="body"><div class="igtop"><div class="igav" style="background-image:url(${IMG.pf_default})"></div><div class="igst"><span><b>${J.posts}</b>게시물</span><span><b>${J.followers}</b>팔로워</span><span data-act="igsjf" style="cursor:pointer"><b>${J.following}</b>팔로잉</span></div></div><div class="igbt"><span>팔로잉 ⌄</span><span>메시지</span></div><div class="igtabs"><span class="on">▦</span><span>☺</span></div><div class="igempty"><div class="igcam">${IC.camW.replace('#fff', '#111')}</div><b>게시물 없음</b></div></div></div>`;
 }
 function instaStory() {
   const h = DATA.insta.highlights[S.view.story]; const d = parseD(h.date);
@@ -1783,6 +1840,11 @@ async function onUserMsg(t) {
   if (S.busy || S.done) return;
   const rule = DATA.chat.find(r => new RegExp(r.k).test(t));
   if (rule && rule.hosp && S.trig) { S.busy = true; await sleep(900); await hospitalReply(rule.hosp); return; }
+  if (rule && rule.lines) {
+    S.busy = true; await seq('sj', rule.lines, [700, 1200], 500); S.busy = false;
+    if (!S.trig && S.userMsgs >= ST.triggerAfterMessages) trigger();
+    return;
+  }
   if (rule && rule.photo) {
     S.busy = true;
     if (!S.photoSent) { S.photoSent = true; showTyping('sj'); await sleep(2200); deliver('sj', { img: rule.photo }); await seq('sj', [pick(S.trig && rule.after ? rule.after : rule.before)], [700, 1100], 400); }
@@ -1877,6 +1939,10 @@ $('#ly-app').addEventListener('click', e => {
     case 'go': goHospital(); break;
     case 'hl': v.story = +a.dataset.i; render('open'); clearTimeout(S.storyT); S.storyT = setTimeout(() => { if (S.app === 'insta' && S.view.story != null) closeStory(); }, 6000); break;
     case 'storyx': closeStory(); break;
+    case 'igact': v.ig = 'act'; S.igSeen = true; render('in'); break;
+    case 'igfol': v.ig = 'followers'; render('in'); break;
+    case 'igsj': v.igPrev = v.ig; v.ig = 'sj'; render('in'); break;
+    case 'igsjf': v.ig = 'sjfollow'; render('in'); break;
     case 'site': v.site = a.dataset.s; v.search = false; v.result = null; v.xq = null; render('in'); break;
     case 'xrun': { const i = $('#xq'); if (i && i.value.trim()) { v.xq = i.value.trim(); render(); } break; }
     case 'xtrend': v.xq = a.dataset.q; render(); break;
