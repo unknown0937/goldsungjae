@@ -264,6 +264,11 @@ const DATA = {
     { k: "응급실|응급", title: "은장구 응급실 안내", text: "한서병원 응급실 (은장역에서 900m, 24시간) · 성진대학교병원 응급센터 (은장역에서 4.2km, 24시간)" },
     { k: "정형외과|바른손", title: "바른손정형외과", text: "진료 시간 09:00~21:00 · 서울 은장구 은장역로 30 (은장역에서 250m)" },
     { k: "대학병원|성진", title: "성진대학교병원", text: "권역응급의료센터 24시간 · 서울 은장구 대학로 200 (은장역에서 4.2km)" },
+    // kin: 지식iN 글 (누르면 질문과 답변이 떠요)
+    { k: "연락 ?안|연락이 ?안|남자 ?친구|남친", title: "Q. 남친이 자꾸 연락을 안해요", kin: {
+      q: "남친이 자꾸 연락을 안해요",
+      body: "남친이 아프거나 뭔일이 생겨도 자꾸 연락을 안해요ㅠㅠㅠ\n저도 남친을 도와주고 싶은데 왜 이럴까요?",
+      a: "여친분한테 숨기고 싶어서 그런거 아닐까요? 그럴땐 먼저 다가가보세요" }, text: "남친이 아프거나 뭔일이 생겨도 자꾸 연락을 안해요ㅠㅠㅠ 저도 남친을 도와주고 싶은데 왜 이럴까요?" },
     { k: "택시", title: "서울 택시 요금", text: "기본요금 4,800원 (1.6km까지). 그 뒤로는 거리에 따라 요금이 올라가요." },
     { k: "금성제", title: "검색 결과", text: "'금성제'에 대한 검색 결과가 없어요." }
   ],
@@ -591,7 +596,7 @@ button{font-family:inherit;color:inherit}
 .wxi.done .sun,.wxi.done .cl1,.wxi.done .cl2{transition:none}
 @keyframes rays{from{transform:rotate(-140deg)}to{transform:rotate(0)}}
 .wxt{transition:opacity .6s}
-.apps{position:absolute;top:14.4em;row-gap:1.1em;left:1.1em;right:1.1em;display:grid;grid-template-columns:repeat(4,1fr);row-gap:1.3em}
+.apps{position:absolute;top:4.6em;row-gap:1.1em;left:1.1em;right:1.1em;display:grid;grid-template-columns:repeat(4,1fr);row-gap:1.3em}
 .app{display:flex;flex-direction:column;align-items:center;gap:.35em;cursor:pointer;background:none;border:0;padding:0;position:relative}
 .app .ai{width:3.5em;height:3.5em;border-radius:.95em;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15);position:relative;overflow:hidden}
 .app .ai svg{width:64%;height:64%}
@@ -1061,6 +1066,17 @@ button{font-family:inherit;color:inherit}
 #imgview button{position:absolute;top:3.4em;right:1em;background:none;border:0;color:#fff;font-size:1.3em;cursor:pointer}
 
 .tcard small.tin{color:#3182f6;font-weight:600}
+
+.nres.kinres{cursor:pointer}
+.kintag{display:inline-block;font-size:.7em;font-weight:700;color:#03c75a;border:1px solid #03c75a;border-radius:.4em;padding:0 .4em;margin-bottom:.35em}
+.kinv{background:#f5f6f8}
+.kinq,.kina{background:#fff;margin:0 0 .6em;padding:1.1em var(--pad)}
+.kinq b,.kina b{display:flex;align-items:center;gap:.5em;font-size:1.05em;margin-bottom:.6em}
+.kinq i,.kina i{font-style:normal;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.8em;background:#03c75a;flex:none}
+.kina i{background:#ff7a00}
+.kinq p,.kina p{margin:0 0 .7em;font-size:.92em;line-height:1.65;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.kinq small,.kina small{font-size:.72em;color:#999}
+.kinsel{display:inline-block;font-size:.7em;font-weight:700;color:#ff7a00;background:#fff3e6;border-radius:.4em;padding:.1em .5em;margin-bottom:.5em}
 </style>
 </head>
 <body>
@@ -1401,8 +1417,7 @@ const W = () => S.sunny ? DATA.weather.after : DATA.weather.before;
 function buildHome() {
   const H = $('#ly-home');
   const w = W();
-  H.innerHTML = `${WP()}<div class="widget"><div class="cl"><b class="wcl">${h12(nowHM())}</b><span>${dLabel(DATA.today)}</span></div><div class="wx"><span class="pl">${esc(DATA.weather.place)}</span>${wxSvg()}<span class="tp wxt">${w.temp}°</span><span class="st wxt">${esc(w.text)} · 최고 ${w.hi}° 최저 ${w.lo}°</span></div></div>
-  <div class="apps">${APPS.map(appBtn).join('')}</div><div class="pgdots"><i></i><i></i></div><div class="dock">${DOCK.map(appBtn).join('')}</div>`;
+  H.innerHTML = `${WP()}<div class="apps">${APPS.map(appBtn).join('')}</div><div class="pgdots"><i></i><i></i></div><div class="dock">${DOCK.map(appBtn).join('')}</div>`;
   H.onclick = e => { const a = e.target.closest('[data-open]'); if (a) openApp(a.dataset.open); };
 }
 function appBtn([id, nm]) { return `<button class="app" data-open="${id}" aria-label="${nm}"><div class="ai" style="background:${APPICON[id].bg}">${id === 'cal' ? calIcon() : APPICON[id].svg}</div><span>${nm}</span>${['sms', 'kakao', 'phone'].includes(id) ? `<b class="badge" data-badge="${id}" hidden></b>` : ''}</button>`; }
@@ -1446,7 +1461,7 @@ function render(anim) {
     case 'toss': html = tossApp(); break;
     case 'map': html = mapApp(); break;
     case 'insta': html = v.story != null ? instaStory() : v.ig === 'act' ? igActivity() : v.ig === 'followers' ? igList('팔로워', DATA.insta.followerList) : v.ig === 'sj' ? igSj() : v.ig === 'sjfollow' ? igList('팔로잉', [DATA.insta.id], DATA.insta.sj.id) : instaProfile(); if (v.story != null) dark = false; break;
-    case 'safari': html = v.site === 'naver' ? (v.result != null ? naverResult() : v.search ? naverSearch() : naverMain()) : v.site === 'x' ? xView() : safariStart(); break;
+    case 'safari': html = v.site === 'naver' ? (v.kin != null ? kinView() : v.result != null ? naverResult() : v.search ? naverSearch() : naverMain()) : v.site === 'x' ? xView() : safariStart(); break;
     case 'cal': html = calApp(); break;
   }
   A.innerHTML = html; setBar(dark);
@@ -1471,6 +1486,7 @@ function back() {
   if (S.app === 'memo' && v.memo != null) { v.memo = null; render('back'); return; }
   if (S.app === 'insta' && v.story != null) { closeStory(); return; }
   if (S.app === 'insta' && v.ig) { v.ig = v.ig === 'sjfollow' ? 'sj' : v.ig === 'sj' ? (v.igPrev || null) : null; render('back'); return; }
+  if (S.app === 'safari' && v.site === 'naver' && v.kin != null) { v.kin = null; render('back'); return; }
   if (S.app === 'safari' && v.site === 'naver' && v.result != null) { v.result = null; render('back'); return; }
   if (S.app === 'safari' && v.site === 'naver' && v.search) { v.search = false; render('back'); return; }
   if (S.app === 'safari' && v.site === 'x' && v.xq) { v.xq = null; render('back'); return; }
@@ -1901,7 +1917,12 @@ function runSearch(q) {
 function naverResult() {
   const q = S.view.result;
   const hits = DATA.searchResults.filter(r => new RegExp(r.k).test(q.replace(/\s/g, '')) || new RegExp(r.k).test(q));
-  return `<div class="view nv nsearch"><div class="sbar"><button class="bk" data-act="back">${IC.back}</button><input id="nq" value="${esc(q)}" readonly data-act="nsearchagain"></div><div class="body" style="padding:0 var(--pad) 2em">${hits.length ? hits.map(r => `<div class="nres"><b>${esc(T(r.title))}</b><p>${esc(T(r.text))}</p></div>`).join('') : `<div class="empty">'${esc(q)}'에 대한 검색 결과가 없어요</div>`}</div></div>`;
+  return `<div class="view nv nsearch"><div class="sbar"><button class="bk" data-act="back">${IC.back}</button><input id="nq" value="${esc(q)}" readonly data-act="nsearchagain"></div><div class="body" style="padding:0 var(--pad) 2em">${hits.length ? hits.map(r => `<div class="nres ${r.kin ? 'kinres' : ''}" ${r.kin ? `data-act="kinopen" data-i="${DATA.searchResults.indexOf(r)}"` : ''}>${r.kin ? '<span class="kintag">지식iN</span>' : ''}<b>${esc(T(r.title))}</b><p>${esc(T(r.text))}</p></div>`).join('') : `<div class="empty">'${esc(q)}'에 대한 검색 결과가 없어요</div>`}</div></div>`;
+}
+
+function kinView() {
+  const k = DATA.searchResults[S.view.kin].kin;
+  return `<div class="view nv kinv"><div class="hd">${hdBack()}<div class="ttl" style="color:#03c75a">지식iN</div></div><div class="body"><div class="kinq"><b><i>Q</i>${esc(T(k.q))}</b><p>${esc(T(k.body))}</p><small>비공개 · 조회수 1,284</small></div><div class="kina"><span class="kinsel">질문자 채택</span><b><i>A</i>답변</b><p>${esc(T(k.a))}</p><small>연애고수님 · 답변 2</small></div></div></div>`;
 }
 
 /* ---------- toss ---------- */
@@ -2075,6 +2096,7 @@ $('#ly-app').addEventListener('click', e => {
     case 'kcam': toast('카메라를 사용할 수 없어요'); break;
     case 'kloc': toast('지금은 위치를 보낼 수 없어요'); break;
     case 'go': goHospital(); break;
+    case 'kinopen': v.kin = +a.dataset.i; render('in'); break;
     case 'classsend': (async () => { if (S.classAsk !== 'ready') return; S.classAsk = 'done'; render(); deliver('class', { me: true, raw: ST.classAsk }); for (const [who, t] of ST.classReplies) { await sleep(rnd(1300, 2200)); deliver('class', { from: who, raw: t }); } })(); break;
     case 'kimgview': { const o = document.createElement('div'); o.id = 'imgview'; o.innerHTML = `<img src="${IMG[a.dataset.img]}" alt="사진"><button aria-label="닫기">✕</button>`; o.onclick = () => o.remove(); scr.appendChild(o); break; }
     case 'hl': v.story = +a.dataset.i; render('open'); clearTimeout(S.storyT); S.storyT = setTimeout(() => { if (S.app === 'insta' && S.view.story != null) closeStory(); }, 6000); break;
