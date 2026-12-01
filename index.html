@@ -342,9 +342,9 @@ const DATA = {
 
   // ───── 이야기 ─────
   story: {
-    // 성제한테 이만큼 보내거나 잠금 해제 후 이 시간(초)이 지나면 수민이 연락이 와요
-    triggerAfterMessages: 3, triggerAfterSeconds: 90,
-    sumin: ["야", "은장역에서 싸움 일어났던데", "금성제 다리 잡고 절뚝거리면서 가는 거 봤대", "우진이가 직접 봤대 ㄷㄷ"],
+    // 잠금을 푼 뒤 이 시간(초)이 지나면 수민이 연락이 와요. 그 전까지는 성제랑 자유롭게 대화
+    triggerAfterMessages: 0, triggerAfterSeconds: 180,
+    sumin: ["은장역에서 싸움 났다던데?", "근데 금성제 미친새끼가 혼자서 다 이겼나봐", "개무서워ㅠㅠ"],
     classAfter: [["최다은", "야 은장역 난리 났대"], ["정우진", "금성제 다리 다쳤다던데"], ["박지훈", "걔가 다친 거 처음 들어 봐"], ["최다은", "쉿 이 얘기 하지 마"]],
     // 진행이 없으면 시간(초) 뒤에 오는 힌트
     hints: [
@@ -1883,7 +1883,7 @@ async function onUserMsg(t) {
   if (rule && rule.hosp && S.trig) { S.busy = true; await sleep(900); await hospitalReply(rule.hosp); return; }
   if (rule && rule.lines) {
     S.busy = true; await seq('sj', rule.lines, [700, 1200], 500); S.busy = false;
-    if (!S.trig && S.userMsgs >= ST.triggerAfterMessages) trigger();
+    if (!S.trig && ST.triggerAfterMessages && S.userMsgs >= ST.triggerAfterMessages) trigger();
     return;
   }
   if (rule && rule.photo) {
@@ -1891,7 +1891,7 @@ async function onUserMsg(t) {
     if (!S.photoSent) { S.photoSent = true; showTyping('sj'); await sleep(2200); deliver('sj', { img: rule.photo }); await seq('sj', [pick(S.trig && rule.after ? rule.after : rule.before)], [700, 1100], 400); }
     else await seq('sj', [pick(rule.again)], [800, 1300], 400);
     S.busy = false;
-    if (!S.trig && S.userMsgs >= ST.triggerAfterMessages) trigger();
+    if (!S.trig && ST.triggerAfterMessages && S.userMsgs >= ST.triggerAfterMessages) trigger();
     return;
   }
   let r = DATA.chatFallback;
@@ -1899,7 +1899,7 @@ async function onUserMsg(t) {
   S.busy = true;
   await seq('sj', [pick(r)], [900, 1600], 500);
   S.busy = false;
-  if (!S.trig && S.userMsgs >= ST.triggerAfterMessages) trigger();
+  if (!S.trig && ST.triggerAfterMessages && S.userMsgs >= ST.triggerAfterMessages) trigger();
 }
 function hospById(id) { return DATA.map.hospitals.find(h => h.id === id); }
 function selectHosp(id) { const v = S.view, h = hospById(id); v.hsel = id; v.sel = null; v.pop = false; v.me = false; v.chip = null; render(); v.centerOn(MC + h.x, MC + h.y); }
