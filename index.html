@@ -273,7 +273,6 @@ const DATA = {
       { name: "영빈고 안 다녀요", id: "not_ybhs", time: "23:26", text: "영빈 애들 여섯인가 일곱이었는데 한 명한테 다 털림 이게 말이 되냐고", like: 540, rt: 97 },
       { name: "막차인생", id: "lasttrain_kr", time: "23:30", text: "역 앞 택시 승강장에서 다리 절던 애 봤는데 기사님한테 여기서 제일 가까운 응급실 가 달라더라", like: 221, rt: 31 },
       { name: "ㅇㅇ", id: "dkdkdk_0", time: "23:33", text: "근데 그 사람 웃고 있던데 무서워 죽는 줄", like: 876, rt: 120 },
-      { name: "은장구 소식", id: "eunjang_news", time: "23:41", text: "[은장역 인근 다툼] 경찰 출동, 부상자 1명은 현장에서 택시로 이동", like: 64, rt: 40 },
       { name: "냥냥펀치", id: "catpunch_", time: "23:44", text: "강학 폭군 여친 있다는 소문 진짜야?ㅋㅋㅋ 그 사람이 연애를 한다고?", like: 1530, rt: 210 }
     ]
   },
@@ -991,13 +990,16 @@ button{font-family:inherit;color:inherit}
 
 #ending .etx p.badt{color:#ff5a5f;letter-spacing:.2em;font-size:.85em;text-align:center;margin-top:2em}
 #ending.bad{animation:endbg 3s ease forwards}
+
+.xbk{background:none;border:0;padding:0;color:#0f1419;cursor:pointer;display:grid;place-items:center;width:1.6em;height:1.6em;flex:none}
+.xbk svg{width:1.3em;height:1.3em}
 </style>
 </head>
 <body>
 <div id="topLabel">휴대폰 주인의 iPhone</div>
 <div id="phone">
   <div id="screen">
-    <div id="ly-setup" class="ly"><form id="setupForm"><h1>이 휴대폰의<br>주인은 누구인가요?</h1><p style="margin:.6em 0 1.2em">성과 이름을 넣으면 화면 속 메시지가 그 이름으로 바뀌어요.</p><div class="nmrow"><input id="lastIn" maxlength="4" autocomplete="off" placeholder="성"><input id="firstIn" maxlength="8" autocomplete="off" placeholder="이름" enterkeyhint="done"></div><button type="submit" style="width:100%;margin-top:.8em">확인</button></form></div>
+    <div id="ly-setup" class="ly"><form id="setupForm"><h1>이 휴대폰의<br>주인은 누구인가요?</h1><div style="height:1.2em"></div><div class="nmrow"><input id="lastIn" maxlength="4" autocomplete="off" placeholder="성"><input id="firstIn" maxlength="8" autocomplete="off" placeholder="이름" enterkeyhint="done"></div><button type="submit" style="width:100%;margin-top:.8em">확인</button></form></div>
     <div id="ly-off" class="ly" hidden></div>
     <div id="ly-boot" class="ly" hidden><div class="ring"></div><b id="bootName"></b></div>
     <div id="ly-lock" class="ly" hidden></div>
@@ -1812,7 +1814,7 @@ function xView() {
   const body = !q ? `<h4 class="xh">지금 뜨는 이야기</h4>${X.trends.map((t, i) => `<div class="xtr" data-act="xtrend" data-q="${esc(t)}"><small>${i + 1} · 대한민국에서 트렌드 중</small><b>${esc(t)}</b><small>게시물 ${[3812, 1290, 988, 640][i] || 300}개</small></div>`).join('')}`
     : hit ? X.tweets.slice().reverse().map(t => `<div class="tw"><div class="twav" style="background:${colorOf(t.id)}">${esc(t.name[0])}</div><div class="mid"><div class="twh"><b>${esc(t.name)}</b><span>@${esc(t.id)} · ${ampm(t.time)}</span></div><p>${esc(T(t.text))}</p><div class="twf"><span>♡ ${t.like}</span><span>⟲ ${t.rt}</span></div></div></div>`).join('')
     : `<div class="empty">"${esc(q)}"에 대한 결과가 없어요</div>`;
-  return `<div class="view xv"><div class="xtop">${hdBack()}<div class="xsr"><input id="xq" placeholder="검색" value="${esc(q || '')}" autocomplete="off" enterkeyhint="search"><button data-act="xrun">${IC.search}</button></div></div>${q ? `<div class="xtabs"><span class="on">최신</span><span>인기</span><span>사용자</span><span>미디어</span></div>` : ''}<div class="body">${body}</div></div>`;
+  return `<div class="view xv"><div class="xtop"><button class="xbk" data-act="back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="xsr"><input id="xq" placeholder="검색" value="${esc(q || '')}" autocomplete="off" enterkeyhint="search"><button data-act="xrun">${IC.search}</button></div></div>${q ? `<div class="xtabs"><span class="on">최신</span><span>인기</span><span>사용자</span><span>미디어</span></div>` : ''}<div class="body">${body}</div></div>`;
 }
 function runSearch(q) {
   DATA.searches = DATA.searches.filter(s => s !== q); DATA.searches.push(q);
