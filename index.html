@@ -1089,6 +1089,8 @@ button{font-family:inherit;color:inherit}
 .kinq p,.kina p{margin:0 0 .7em;font-size:.92em;line-height:1.65;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .kinq small,.kina small{font-size:.72em;color:#999}
 .kinsel{display:inline-block;font-size:.7em;font-weight:700;color:#ff7a00;background:#fff3e6;border-radius:.4em;padding:.1em .5em;margin-bottom:.5em}
+
+html{overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -2202,6 +2204,13 @@ async function wake(withFinal) {
     buzz(.35, 320);
   }
 }
+
+/* ---------- mobile keyboard: keep the page from staying pushed up ---------- */
+const resetScroll = () => { if (window.scrollY || document.documentElement.scrollTop) window.scrollTo(0, 0); document.body.scrollTop = 0; };
+document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('input')) setTimeout(resetScroll, 60); });
+document.addEventListener('focusin', e => { if (e.target.id === 'kIn' || e.target.id === 'sIn') setTimeout(() => { const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; }, 320); });
+if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (visualViewport.height > window.innerHeight * 0.85) resetScroll(); const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; });
+window.addEventListener('scroll', () => { if (!document.activeElement || !document.activeElement.matches('input')) resetScroll(); });
 
 /* ---------- boot ---------- */
 document.title = DATA.pageTitle;
