@@ -1600,12 +1600,14 @@ function openRoom(id) {
 }
 function bindKakaoInput() {
   const i = $('#kIn'); if (!i) return; const s = $('.kin .send');
+  ['pointerdown', 'mousedown'].forEach(ev => s.addEventListener(ev, e => e.preventDefault()));
   i.addEventListener('input', () => s.classList.toggle('on', !!i.value.trim()));
   i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) sendKakao(); });
 }
 function sendKakao() {
   const i = $('#kIn'); if (!i || !i.value.trim()) return;
   const t = i.value.trim(); deliver(S.view.room, { me: true, raw: t }); i.value = ''; $('.kin .send').classList.remove('on');
+  if (matchMedia('(max-width:520px)').matches) i.blur();
   if (S.view.room === 'sj') onUserMsg(t);
 }
 function appendBubble(c, m) {
@@ -2265,7 +2267,8 @@ async function wake(withFinal) {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => {
       if (!vv) return;
-      const kb = vv.height < window.innerHeight * 0.8;
+      const ae = document.activeElement, typing = !!(ae && ae.matches && ae.matches('input:not([readonly]):not([disabled])'));
+      const kb = typing && vv.height < window.innerHeight * 0.8;
       root.style.setProperty('--vvh', vv.height + 'px');
       root.classList.toggle('kbopen', kb);
       document.body.style.transform = kb ? `translateY(${vv.offsetTop}px)` : '';
@@ -2274,7 +2277,8 @@ async function wake(withFinal) {
     });
   };
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
-  document.addEventListener('focusout', () => setTimeout(fit, 80));
+  const close = () => { root.classList.remove('kbopen'); document.body.style.transform = ''; window.scrollTo(0, 0); const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; };
+  document.addEventListener('focusout', e => { const nx = e.relatedTarget; if (nx && nx.matches && nx.matches('input')) return; close(); setTimeout(fit, 350); });
   document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input')) setTimeout(fit, 300); });
 }
 
