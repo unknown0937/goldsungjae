@@ -263,6 +263,8 @@ const DATA = {
     "은장구, 은장역 뒤 골목에 CCTV 12대 추가 설치",
     "기말고사 앞둔 고등학생 '벼락치기' 공부법"
   ],
+  // 네이버 자동완성: 입력한 글자가 들어 있는 말이 검색창 아래에 떠요
+  suggest: ["의료법인 청운의료재단", "청운의료재단", "청운의료재단 병원", "은장역 맛집", "은장역 싸움", "응급실 가까운 곳", "응급실 야간 진료", "서울 택시 요금", "기말고사 시간표", "남자친구 연락 안 될 때", "남자친구 선물"],
   // 네이버 검색 결과: 검색어에 이 단어가 들어 있으면 결과가 떠요
   searchResults: [
     { k: "청운|한서", title: "한서병원", text: "의료법인 청운의료재단이 운영하는 종합병원이에요. 응급실 24시간 운영, 서울 은장구 은장로 112 (은장역에서 900m)." },
@@ -1128,6 +1130,13 @@ html.kbopen #screen{border-bottom-left-radius:1em;border-bottom-right-radius:1em
 html.kbopen .kin,html.kbopen .sin,html.kbopen .choices{padding-bottom:.55em}
 html.kbopen #homebar{display:none}
 }
+
+.nrec{flex:1;display:flex;flex-direction:column;min-height:0}
+.nrec[hidden]{display:none!important}
+.nsug{padding:.3em 0}
+.sug{display:flex;align-items:center;gap:.7em;padding:.6em var(--pad);font-size:.92em;cursor:pointer;color:#222}
+.sug svg{width:1em;height:1em;color:#999;flex:none}
+.sug b{color:#03c75a;font-weight:700}
 </style>
 </head>
 <body>
@@ -1526,7 +1535,7 @@ function after() {
   if (S.app === 'sms' && S.view.thread) { const c = $('.chat'); c.scrollTop = c.scrollHeight; bindSmsInput(); }
   if (S.app === 'map') bindMap();
   if (S.app === 'safari' && S.view.site === 'x') { const i = $('#xq'); i && i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && i.value.trim()) { S.view.xq = i.value.trim(); render(); } }); }
-  if (S.app === 'safari' && S.view.site === 'naver' && S.view.search && S.view.result == null) { const i = $('#nq'); i && i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && i.value.trim()) runSearch(i.value.trim()); }); }
+  if (S.app === 'safari' && S.view.site === 'naver' && S.view.search && S.view.result == null) { const i = $('#nq'); i && i.addEventListener('input', () => showSuggest(i.value.trim())); i && i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && i.value.trim()) runSearch(i.value.trim()); }); }
   updateBadges();
 }
 const hdBack = (label = '') => `<button class="bk" data-act="back">${IC.back}${label ? `<span>${esc(label)}</span>` : ''}</button>`;
@@ -1940,9 +1949,18 @@ function naverMain() {
   return `<div class="view nv"><div class="hd">${hdBack()}<div class="ttl"></div></div><div class="body"><div class="nsr" data-act="nsearch"><b>N</b>검색어를 입력해 주세요${IC.search}</div><div class="short">${sh.map(([t, c, l]) => `<span><i style="background:${c}">${l}</i>${t}</span>`).join('')}</div><div class="ncard">${wxSvg()}<div class="mid"><b>${w.temp}°</b><span>${esc(DATA.weather.place)} · ${esc(w.text)} · 최고 ${w.hi}° 최저 ${w.lo}°</span></div></div><div class="nnews"><h4>오늘의 소식</h4>${DATA.news.map(n => `<p>${esc(T(n))}</p>`).join('')}</div></div></div>`;
 }
 function srDate(j) { const d = new Date(TODAY); d.setDate(d.getDate() - Math.floor(j / 3)); return `${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}.`; }
+function showSuggest(q) {
+  const box = $('#nsug'), rec = $('#nrec'); if (!box) return;
+  if (!q) { box.innerHTML = ''; box.hidden = true; if (rec) rec.hidden = false; return; }
+  const pool = [...new Set([...(DATA.suggest || []), ...DATA.searches])];
+  const hits = pool.filter(s => s.replace(/\s/g, '').includes(q.replace(/\s/g, ''))).slice(0, 8);
+  const hl = s => { const i = s.indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + `<b>${esc(q)}</b>` + esc(s.slice(i + q.length)); };
+  box.innerHTML = hits.map(s => `<div class="sug" data-act="nrecent" data-q="${esc(s)}">${IC.search}<span>${hl(s)}</span></div>`).join('');
+  box.hidden = !hits.length; if (rec) rec.hidden = !!hits.length;
+}
 function naverSearch() {
   const L = DATA.searches.map((s, i) => [s, i]).reverse();
-  return `<div class="view nv nsearch"><div class="sbar"><button class="bk" data-act="back">${IC.back}</button><input id="nq" placeholder="검색어를 입력해 주세요" autocomplete="off" enterkeyhint="search"><button class="bk" data-act="nrun" style="color:#03c75a">${IC.search}</button></div><div class="rsh"><b>최근 검색어</b>${L.length ? '<button data-act="nclear">전체삭제</button>' : ''}</div><div class="body">${L.length ? L.map(([s, i]) => `<div class="rs">${IC.clock}<span data-act="nrecent" data-q="${esc(s)}" style="cursor:pointer">${esc(T(s))}</span><small>${srDate(L.findIndex(x => x[1] === i))}</small><button data-act="ndel" data-i="${i}">✕</button></div>`).join('') : '<div class="empty">최근 검색어가 없어요</div>'}</div></div>`;
+  return `<div class="view nv nsearch"><div class="sbar"><button class="bk" data-act="back">${IC.back}</button><input id="nq" placeholder="검색어를 입력해 주세요" autocomplete="off" enterkeyhint="search"><button class="bk" data-act="nrun" style="color:#03c75a">${IC.search}</button></div><div id="nsug" class="body nsug" hidden></div><div id="nrec" class="nrec"><div class="rsh"><b>최근 검색어</b>${L.length ? '<button data-act="nclear">전체삭제</button>' : ''}</div><div class="body">${L.length ? L.map(([s, i]) => `<div class="rs">${IC.clock}<span data-act="nrecent" data-q="${esc(s)}" style="cursor:pointer">${esc(T(s))}</span><small>${srDate(L.findIndex(x => x[1] === i))}</small><button data-act="ndel" data-i="${i}">✕</button></div>`).join('') : '<div class="empty">최근 검색어가 없어요</div>'}</div></div></div>`;
 }
 
 /* ---------- naver results ---------- */
