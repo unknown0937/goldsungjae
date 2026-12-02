@@ -1103,6 +1103,10 @@ button{font-family:inherit;color:inherit}
 .kinsel{display:inline-block;font-size:.7em;font-weight:700;color:#ff7a00;background:#fff3e6;border-radius:.4em;padding:.1em .5em;margin-bottom:.5em}
 
 html{overscroll-behavior:none}
+
+.km .meta{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex:none;line-height:1.15}
+.km .meta .tm{margin:0}
+.km .rd{font-size:.74em;font-weight:800;color:#ffd400;font-style:normal;text-shadow:0 0 1px #0002}
 </style>
 </head>
 <body>
@@ -1549,7 +1553,7 @@ function kBubble(c, m, first, last, extra = '') {
   const body = m.img ? `<img class="kimg" src="${IMG[m.img]}" alt="사진" data-act="kimgview" data-img="${m.img}">` : m.loc ? locBubble(m) : `<div class="kb ${m.deleted ? 'del' : ''}">${esc(txt(m))}</div>`;
   const rx = m.react ? `<span class="rx ${m.react}">${m.react === 'h' ? '♥' : '✓'} 1</span>` : '';
   const tm = last ? `<span class="tm">${ampm(m.time)}</span>` : '';
-  if (m.me) return `<div class="km me ${first ? 'first' : ''} ${extra}" data-mid="${m.id}"><div class="col"><div class="ln">${body}${tm}</div>${rx}</div></div>`;
+  if (m.me) { const meta = (m.unseen || tm) ? `<span class="meta">${m.unseen ? '<b class="rd">1</b>' : ''}${tm}</span>` : ''; return `<div class="km me ${first ? 'first' : ''} ${extra}" data-mid="${m.id}"><div class="col"><div class="ln">${body}${meta}</div>${rx}</div></div>`; }
   const pf = first ? avatarHtml(c.group ? { name: m.from, color: colorOf(m.from) } : c, 'pf') : '<div></div>';
   return `<div class="km ${first ? 'first' : ''} ${extra}" data-mid="${m.id}">${pf}<div class="col">${first ? `<div class="nm">${esc(m.from)}</div>` : ''}<div class="ln">${body}${tm}</div>${rx}</div></div>`;
 }
@@ -1609,7 +1613,7 @@ function isOpen(id) { const c = convs[id]; return S.phase === 'app' && !S.inCall
 function deliver(id, o) {
   const c = convs[id];
   if (c.deleted) { c.deleted = false; c.msgs = []; }
-  const m = { id: ++msgId, date: DATA.today, time: nowHM(), me: !!o.me, from: o.me ? '나' : (o.from || c.name), raw: o.raw || '', loc: !!o.loc, locName: o.locName, locAddr: o.locAddr, img: o.img, react: null, deleted: false };
+  const m = { id: ++msgId, unseen: !!o.me && id === 'sj', date: DATA.today, time: nowHM(), me: !!o.me, from: o.me ? '나' : (o.from || c.name), raw: o.raw || '', loc: !!o.loc, locName: o.locName, locAddr: o.locAddr, img: o.img, react: null, deleted: false };
   const open = isOpen(id);
   if (!m.me && !open) m.unread = true;
   c.msgs.push(m);
@@ -1628,8 +1632,20 @@ function banner(n) {
   clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('show'), 3200);
 }
 $('#banner').onclick = () => { const b = $('#banner'); b.classList.remove('show'); if (S.inCall || S.phase === 'lock' || S.phase === 'pass') return; const [app, k] = b.dataset.nav.split(':'); navTo(app, k); };
+function markSjRead() {
+  const c = convs.sj; let any = false;
+  c.msgs.forEach(m => { if (m.unseen) { m.unseen = false; any = true; } });
+  if (any) document.querySelectorAll('#chat .rd').forEach(e => e.remove());
+}
+async function hesitate() {
+  if (Math.random() > (S.trig ? 0.45 : 0.25)) return;
+  showTyping('sj'); await sleep(rnd(1100, 1900));
+  const tr = document.querySelector('#chat .typingRow'); if (tr) tr.remove();
+  await sleep(rnd(700, 1500));
+}
 async function seq(id, lines, gap = [350, 700], first = 0) {
   if (first) await sleep(first);
+  if (id === 'sj') { markSjRead(); await hesitate(); }
   for (const t of lines) { showTyping(id); await sleep(rnd(gap[0], gap[1])); deliver(id, { raw: t }); }
 }
 
@@ -2009,7 +2025,7 @@ async function onUserMsg(t) {
   const rule = DATA.chat.find(r => new RegExp(r.k).test(t));
   if (rule && rule.hosp && S.trig) { S.busy = true; await sleep(900); await hospitalReply(rule.hosp); return; }
   if (rule && rule.money) {
-    S.busy = true; await sleep(2000);
+    S.busy = true; await sleep(700); markSjRead(); await sleep(1300);
     DATA.toss.myBalance += rule.money; (DATA.toss.myIn ||= []).unshift({ tm: nowHM(), amt: rule.money });
     DATA.toss.sjBalance -= rule.money; DATA.toss.history.push(`${DATA.today} ${nowHM()} | ${S.name} (송금) | -${rule.money}`);
     banner({ app: 'toss', key: '', title: '토스', body: `${DATA.kakao.find(k => k.id === 'sj').name}님이 ${rule.money.toLocaleString('ko-KR')}원을 보냈어요`, when: '지금' });
@@ -2061,7 +2077,7 @@ async function goHospital() {
   await hospitalReply(h.id);
 }
 async function hospitalReply(id) {
-  const h = hospById(id);
+  const h = hospById(id); markSjRead();
   if (h.answer) {
     S.done = true; S.busy = true;
     for (const t of ST.right) { showTyping('sj'); if (t === '@잠깐') { await sleep(3200); const tr = $('.typingRow'); tr && tr.remove(); await sleep(1200); continue; } await sleep(rnd(1200, 1900)); deliver('sj', { raw: t }); }
@@ -2076,7 +2092,7 @@ async function hospitalReply(id) {
   }
 }
 async function sayLines(lines) {
-  await sleep(600);
+  await sleep(600); markSjRead(); await hesitate();
   for (const t of lines) {
     if (/^@\d+(\.\d+)?$/.test(t)) { await sleep(parseFloat(t.slice(1)) * 1000); continue; }
     showTyping('sj'); await sleep(rnd(900, 1500)); deliver('sj', { raw: t });
