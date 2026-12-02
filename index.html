@@ -1102,7 +1102,6 @@ button{font-family:inherit;color:inherit}
 .kinq small,.kina small{font-size:.72em;color:#999}
 .kinsel{display:inline-block;font-size:.7em;font-weight:700;color:#ff7a00;background:#fff3e6;border-radius:.4em;padding:.1em .5em;margin-bottom:.5em}
 
-html{overscroll-behavior:none}
 
 .km .meta{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex:none;line-height:1.15}
 .km .meta .tm{margin:0}
@@ -1116,6 +1115,16 @@ body{padding:0;gap:0;justify-content:center;height:100dvh}
 
 #hint{display:none!important}
 #offBtn{display:none!important}
+
+@media (max-width:520px){
+html,body{overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;will-change:transform}
+html.kbopen body{justify-content:flex-start;padding-top:4px;height:var(--vvh)}
+html.kbopen #phone{height:calc(var(--vvh) - 10px);border-bottom-left-radius:1.2em;border-bottom-right-radius:1.2em}
+html.kbopen #screen{border-bottom-left-radius:1em;border-bottom-right-radius:1em}
+html.kbopen .kin,html.kbopen .sin,html.kbopen .choices{padding-bottom:.55em}
+html.kbopen #homebar{display:none}
+}
 </style>
 </head>
 <body>
@@ -2244,12 +2253,27 @@ async function wake(withFinal) {
   }
 }
 
-/* ---------- mobile keyboard: keep the page from staying pushed up ---------- */
-const resetScroll = () => { if (window.scrollY || document.documentElement.scrollTop) window.scrollTo(0, 0); document.body.scrollTop = 0; };
-document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('input')) setTimeout(resetScroll, 60); });
-document.addEventListener('focusin', e => { if (e.target.id === 'kIn' || e.target.id === 'sIn') setTimeout(() => { const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; }, 320); });
-if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (visualViewport.height > window.innerHeight * 0.85) resetScroll(); const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; });
-window.addEventListener('scroll', () => { if (!document.activeElement || !document.activeElement.matches('input')) resetScroll(); });
+/* ---------- mobile keyboard: fit the phone into the visible area ---------- */
+{
+  const root = document.documentElement, vv = window.visualViewport;
+  const chatBottom = () => { const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; };
+  let raf = 0;
+  const fit = () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      if (!vv) return;
+      const kb = vv.height < window.innerHeight * 0.8;
+      root.style.setProperty('--vvh', vv.height + 'px');
+      root.classList.toggle('kbopen', kb);
+      document.body.style.transform = kb ? `translateY(${vv.offsetTop}px)` : '';
+      if (!kb && (window.scrollY || vv.offsetTop)) window.scrollTo(0, 0);
+      chatBottom();
+    });
+  };
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+  document.addEventListener('focusout', () => setTimeout(fit, 80));
+  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input')) setTimeout(fit, 300); });
+}
 
 /* ---------- boot ---------- */
 document.title = DATA.pageTitle;
