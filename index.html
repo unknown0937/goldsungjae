@@ -1107,6 +1107,13 @@ html{overscroll-behavior:none}
 .km .meta{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex:none;line-height:1.15}
 .km .meta .tm{margin:0}
 .km .rd{font-size:.74em;font-weight:800;color:#ffd400;font-style:normal;text-shadow:0 0 1px #0002}
+@media (max-width:520px){
+body{padding:0;gap:0;justify-content:flex-start}
+#topLabel,#hint,#offBtn{display:none!important}
+#phone{--pw:100vw;width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:#000}
+#phone::before,#phone::after{display:none}
+#screen{border-radius:0;font-size:calc(100vw / 25)}
+}
 </style>
 </head>
 <body>
