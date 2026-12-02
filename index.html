@@ -354,7 +354,7 @@ const DATA = {
     ]
   },
 
-  kakaoProfile: { status: "어차피 너한테만 보이는건데ㅋㅋ", since: "2026-08-24" },
+  kakaoProfile: { status: "", since: "2026-08-24" },
 
   // ───── 이야기 ─────
   story: {
@@ -1560,7 +1560,7 @@ function locBubble(m = {}) {
 function kakaoProfile() {
   const P = DATA.kakaoProfile, c = convs.sj;
   const dd = Math.round((TODAY - parseD(P.since)) / 864e5) + 1; const s = parseD(P.since);
-  return `<div class="view kprof"><div class="kpbg"></div><div class="kptop"><button data-act="back">✕</button></div><div class="kpd"><b>♥ ${dd}일</b><span>${s.getFullYear()}. ${pad2(s.getMonth() + 1)}. ${pad2(s.getDate())}. ~</span></div><div class="kpme"><div class="kpav" style="background-image:url(${IMG[c.avatar]})"></div><b>${esc(c.name)}</b><p>${esc(T(P.status))}</p></div><div class="kpbt"><button data-act="kpchat"><i>${'<svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.2c0 2.4 1.5 4.6 3.9 5.9L6 21l4-2.6c.6.1 1.3.2 2 .2 5 0 9-3.2 9-7.2S17 4 12 4z" fill="#fff"/></svg>'}</i>1:1 채팅</button><button data-act="kpcall"><i>${IC.phone}</i>통화하기</button></div></div>`;
+  return `<div class="view kprof"><div class="kpbg"></div><div class="kptop"><button data-act="back">✕</button></div><div class="kpd"><b>♥ ${dd}일</b><span>${s.getFullYear()}. ${pad2(s.getMonth() + 1)}. ${pad2(s.getDate())}. ~</span></div><div class="kpme"><div class="kpav" style="background-image:url(${IMG[c.avatar]})"></div><b>${esc(c.name)}</b>${P.status ? `<p>${esc(T(P.status))}</p>` : ''}</div><div class="kpbt"><button data-act="kpchat"><i>${'<svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.2c0 2.4 1.5 4.6 3.9 5.9L6 21l4-2.6c.6.1 1.3.2 2 .2 5 0 9-3.2 9-7.2S17 4 12 4z" fill="#fff"/></svg>'}</i>1:1 채팅</button><button data-act="kpcall"><i>${IC.phone}</i>통화하기</button></div></div>`;
 }
 function kakaoRoom() {
   const c = convs[S.view.room]; const v = S.view;
