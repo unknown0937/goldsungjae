@@ -1108,12 +1108,12 @@ html{overscroll-behavior:none}
 .km .meta .tm{margin:0}
 .km .rd{font-size:.74em;font-weight:800;color:#ffd400;font-style:normal;text-shadow:0 0 1px #0002}
 @media (max-width:520px){
-body{padding:0;gap:0;justify-content:flex-start}
+body{padding:0;gap:0;justify-content:center;height:100dvh}
 #topLabel,#hint,#offBtn{display:none!important}
-#phone{--pw:100vw;width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:#000}
+#phone{--ph:min(calc(100dvh - 14px),calc((100vw - 14px) * 2.174));--pw:calc(var(--ph) / 2.174);width:var(--pw);height:var(--ph);padding:calc(var(--pw) * .022);box-shadow:0 0 0 1.5px #46484d,0 10px 30px rgba(0,0,0,.25)}
 #phone::before,#phone::after{display:none}
-#screen{border-radius:0;font-size:calc(100vw / 25)}
 }
+
 #hint{display:none!important}
 #offBtn{display:none!important}
 </style>
