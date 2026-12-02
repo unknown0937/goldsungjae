@@ -1634,6 +1634,7 @@ function deliver(id, o) {
   const c = convs[id];
   if (c.deleted) { c.deleted = false; c.msgs = []; }
   const m = { id: ++msgId, unseen: !!o.me && id === 'sj', date: DATA.today, time: nowHM(), me: !!o.me, from: o.me ? '나' : (o.from || c.name), raw: o.raw || '', loc: !!o.loc, locName: o.locName, locAddr: o.locAddr, img: o.img, react: null, deleted: false };
+  if (m.unseen) setTimeout(markSjRead, rnd(900, 2200));
   const open = isOpen(id);
   if (!m.me && !open) m.unread = true;
   c.msgs.push(m);
