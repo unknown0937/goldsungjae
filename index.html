@@ -1121,15 +1121,6 @@ body{padding:0;gap:0;justify-content:center;height:100dvh}
 #hint{display:none!important}
 #offBtn{display:none!important}
 
-@media (max-width:520px){
-html,body{overflow:hidden;overscroll-behavior:none}
-body{position:fixed;inset:0;will-change:transform}
-html.kbopen body{justify-content:flex-start;padding-top:4px;height:var(--vvh)}
-html.kbopen #phone{height:calc(var(--vvh) - 10px);border-bottom-left-radius:1.2em;border-bottom-right-radius:1.2em}
-html.kbopen #screen{border-bottom-left-radius:1em;border-bottom-right-radius:1em}
-html.kbopen .kin,html.kbopen .sin,html.kbopen .choices{padding-bottom:.55em}
-html.kbopen #homebar{display:none}
-}
 
 .nrec{flex:1;display:flex;flex-direction:column;min-height:0}
 .nrec[hidden]{display:none!important}
@@ -1610,14 +1601,12 @@ function openRoom(id) {
 }
 function bindKakaoInput() {
   const i = $('#kIn'); if (!i) return; const s = $('.kin .send');
-  ['pointerdown', 'mousedown'].forEach(ev => s.addEventListener(ev, e => e.preventDefault()));
   i.addEventListener('input', () => s.classList.toggle('on', !!i.value.trim()));
   i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) sendKakao(); });
 }
 function sendKakao() {
   const i = $('#kIn'); if (!i || !i.value.trim()) return;
   const t = i.value.trim(); deliver(S.view.room, { me: true, raw: t }); i.value = ''; $('.kin .send').classList.remove('on');
-  if (matchMedia('(max-width:520px)').matches) i.blur();
   if (S.view.room === 'sj') onUserMsg(t);
 }
 function appendBubble(c, m) {
@@ -2275,30 +2264,6 @@ async function wake(withFinal) {
     const L = $('#lockList'); const f = L && L.firstElementChild; if (f) { f.classList.add('fl-in'); }
     buzz(.35, 320);
   }
-}
-
-/* ---------- mobile keyboard: fit the phone into the visible area ---------- */
-{
-  const root = document.documentElement, vv = window.visualViewport;
-  const chatBottom = () => { const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; };
-  let raf = 0;
-  const fit = () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      if (!vv) return;
-      const ae = document.activeElement, typing = !!(ae && ae.matches && ae.matches('input:not([readonly]):not([disabled])'));
-      const kb = typing && vv.height < window.innerHeight * 0.8;
-      root.style.setProperty('--vvh', vv.height + 'px');
-      root.classList.toggle('kbopen', kb);
-      document.body.style.transform = kb ? `translateY(${vv.offsetTop}px)` : '';
-      if (!kb && (window.scrollY || vv.offsetTop)) window.scrollTo(0, 0);
-      chatBottom();
-    });
-  };
-  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
-  const close = () => { root.classList.remove('kbopen'); document.body.style.transform = ''; window.scrollTo(0, 0); const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; };
-  document.addEventListener('focusout', e => { const nx = e.relatedTarget; if (nx && nx.matches && nx.matches('input')) return; close(); setTimeout(fit, 350); });
-  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input')) setTimeout(fit, 300); });
 }
 
 /* ---------- boot ---------- */
